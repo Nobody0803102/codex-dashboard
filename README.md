@@ -46,3 +46,8 @@ Dashboard 会识别 Codex 的输入区，依次尝试原有位置、可识别的
 - **本地数据**仅用于生成指标。服务只监听本机，浏览器面板使用每次运行生成的随机地址。面板只接收指标、时间和会话标识。
 
 功能参考 [Antigrative Dashboard](https://github.com/YOU-SHOULD-KNOW-ME/antigrative-dashboard)，主题兼容参考 [Codex Dream Skin](https://github.com/Fei-Away/Codex-Dream-Skin)。安装格式参考 [OpenAI 本地插件文档](https://developers.openai.com/plugins/build/plugins)。
+
+## 贡献者
+
+- [Nobody0803102](https://github.com/Nobody0803102) — 项目发起、需求定义与功能验证。
+- [Codex](https://github.com/codex) — AI 编程助手，参与功能实现、问题修复、测试与打包。
