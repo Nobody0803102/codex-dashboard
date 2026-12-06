@@ -6,6 +6,20 @@ param(
 $ErrorActionPreference = 'Stop'
 $runtime = Join-Path $PSScriptRoot 'plugins\codex-dashboard\manage.ps1'
 $taskName = 'Codex Dashboard - ' + [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+if ($Action -in @('Install', 'Uninstall')) {
+    $codexCommand = Get-Command codex.exe -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    $codexCli = $codexCommand.Source
+    if (-not $codexCli) {
+        $package = Get-AppxPackage -Name OpenAI.Codex -ErrorAction SilentlyContinue |
+            Sort-Object { [version]$_.Version } -Descending | Select-Object -First 1
+        if ($package.InstallLocation) {
+            $candidate = Join-Path $package.InstallLocation 'app\resources\codex.exe'
+            if (Test-Path -LiteralPath $candidate -PathType Leaf) { $codexCli = $candidate }
+        }
+    }
+    if (-not $codexCli) { throw 'Install and open Codex Desktop before managing the plugin.' }
+}
 
 function Remove-DashboardStartupTask {
     $task = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
@@ -16,16 +30,16 @@ function Remove-DashboardStartupTask {
 }
 
 if ($Action -eq 'Install') {
-    & codex plugin marketplace add $PSScriptRoot
+    & $codexCli plugin marketplace add $PSScriptRoot
     if ($LASTEXITCODE -ne 0) { throw 'Could not register the local marketplace.' }
-    & codex plugin add 'codex-dashboard@local-codex-dashboard'
+    & $codexCli plugin add 'codex-dashboard@local-codex-dashboard'
     if ($LASTEXITCODE -ne 0) { throw 'Could not install the Codex plugin.' }
 } elseif ($Action -eq 'Uninstall') {
     Remove-DashboardStartupTask
     & $runtime Stop
-    & codex plugin remove 'codex-dashboard@local-codex-dashboard'
+    & $codexCli plugin remove 'codex-dashboard@local-codex-dashboard'
     if ($LASTEXITCODE -ne 0) { throw 'Could not remove the Codex plugin.' }
-    & codex plugin marketplace remove 'local-codex-dashboard'
+    & $codexCli plugin marketplace remove 'local-codex-dashboard'
     if ($LASTEXITCODE -ne 0) { throw 'Could not remove the local marketplace.' }
 } elseif ($Action -eq 'EnableAutoStart') {
     $scriptHost = Join-Path $env:SystemRoot 'System32\wscript.exe'

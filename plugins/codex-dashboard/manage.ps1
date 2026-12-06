@@ -50,7 +50,7 @@ function Find-DashboardNode {
     }
     $availableNode = (Get-Command node.exe -CommandType Application -ErrorAction SilentlyContinue |
         Select-Object -First 1).Source
-    if ($availableNode -and ([int]((& $availableNode -p 'process.versions.node.split(".")[0]') | Select-Object -First 1)) -ge 22) {
+    if ($availableNode -and ([version](& $availableNode -p 'process.versions.node')).Major -ge 22) {
         return $availableNode
     }
     $dreamSkinNode = Find-DreamSkinNode
