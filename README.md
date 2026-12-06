@@ -8,7 +8,7 @@
 
 适用于 Windows 10/11。先安装并打开一次 Codex 桌面版，再准备 Node.js 22 或更新版本，已有 Codex Dream Skin 时可使用其自带的 Node.js。
 
-1. [下载 Codex Dashboard 0.1.7 安装包](https://github.com/Nobody0803102/01/raw/refs/heads/main/Codex-Dashboard-0.1.7.zip)，右键选择“全部解压缩”。也可以在仓库页面选择 **Code → Download ZIP**。
+1. [下载 Codex Dashboard 0.1.7 安装包](https://github.com/Nobody0803102/codex-dashboard/raw/refs/heads/main/Codex-Dashboard-0.1.7.zip)，右键选择“全部解压缩”。也可以在仓库页面选择 **Code → Download ZIP**。
 2. 把解压后的完整目录放到长期保留的位置，例如 `D:\Apps\CodexDashboard`。打开包含 `install.cmd`、`install.ps1` 和 `manage.ps1` 的目录。
 3. 双击 **install.cmd**。安装器会检查运行环境并注册 Codex 插件。
 4. 出现自动启动询问时，输入 **Y** 开启随 Windows 登录启动，输入 **N** 或直接回车则手动启动。

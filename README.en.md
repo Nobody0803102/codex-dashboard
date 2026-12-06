@@ -8,7 +8,7 @@ A local usage dashboard for Codex Desktop on Windows, with Codex Dream Skin inte
 
 Requires Windows 10/11. Install and open Codex Desktop at least once. You also need Node.js 22 or later, or the Node.js runtime bundled with Codex Dream Skin.
 
-1. [Download Codex Dashboard 0.1.7](https://github.com/Nobody0803102/01/releases/download/v0.1.7/Codex-Dashboard-0.1.7.zip), then right-click the ZIP and select **Extract All**. You can also select **Code → Download ZIP** on the repository page.
+1. [Download Codex Dashboard 0.1.7](https://github.com/Nobody0803102/codex-dashboard/releases/download/v0.1.7/Codex-Dashboard-0.1.7.zip), then right-click the ZIP and select **Extract All**. You can also select **Code → Download ZIP** on the repository page.
 2. Move the complete extracted folder to a permanent location, such as `D:\Apps\CodexDashboard`. Open the folder containing `install.cmd`, `install.ps1` and `manage.ps1`.
 3. Double-click **install.cmd**. The installer checks your environment and registers the Codex plugin.
 4. At the automatic startup prompt, enter **Y** to start the dashboard at Windows sign-in. Enter **N**, or press Enter, to start it manually.
