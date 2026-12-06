@@ -1,0 +1,19 @@
+{
+  "name": "codex-dashboard",
+  "version": "0.1.7",
+  "description": "Local usage dashboard with Windows Codex Dream Skin integration.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Dashboard",
+    "shortDescription": "Watch Codex token usage, context and quota.",
+    "longDescription": "Launch a local usage dashboard and attach compact metrics to Codex Desktop when Dream Skin is running.",
+    "developerName": "Local",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Open the Codex usage dashboard."
+    ]
+  }
+}
