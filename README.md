@@ -1,5 +1,7 @@
 # Codex Dashboard
 
+[简体中文](README.md) | [English](README.en.md)
+
 这是一个适配 Windows Codex 桌面版和 Codex Dream Skin 的本地用量插件。它把速度、缓存、上下文和 Token 用量放在输入框操作栏，支持悬停、点击固定以及 Esc 关闭详情。完整面板可查看配额、日周月统计、模型用量和近期本地会话。界面支持简体中文、繁體中文与 English。
 
 ## 简易安装
